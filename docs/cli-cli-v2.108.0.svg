@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="276" viewBox="0 0 900 276" role="img" aria-labelledby="title desc">
+  <title id="title">TagSignal release evidence for cli/cli v2.108.0</title>
+  <desc id="desc">Public GitHub release evidence: tag v2.108.0, commit 2f28d66…, CI SUCCESS, 22 assets, 22 with SHA-256.</desc>
+  <rect width="900" height="276" fill="#edf3ef"/>
+  <rect x="12" y="12" width="876" height="252" rx="10" fill="#fbfcf8" stroke="#b8c7bd"/>
+  <rect x="12" y="12" width="9" height="252" rx="4.5" fill="#1f6f54"/>
+  <text x="42" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1.6" fill="#52635a">TAGSIGNAL / PUBLIC RELEASE EVIDENCE</text>
+  <text x="858" y="48" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#66736c">2026-12-31</text>
+  <text x="42" y="91" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="720" fill="#17211d">cli/cli</text>
+  <text x="42" y="123" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#52635a">release <tspan fill="#17211d">v2.108.0</tspan></text>
+  <rect x="706" y="78" width="152" height="35" rx="7" fill="#e8f3ee" stroke="#147a58"/>
+  <circle cx="724" cy="95.5" r="4" fill="#147a58"/>
+  <text x="737" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#147a58">CI SUCCESS</text>
+  <line x1="42" y1="143" x2="858" y2="143" stroke="#d5ded7"/>
+  <text x="42" y="171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#6c7a72">COMMIT</text>
+  <text x="42" y="197" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#17211d">2f28d66…</text>
+  <text x="42" y="219" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#147a58">GitHub-verified signature</text>
+  <text x="258" y="171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#6c7a72">CI SIGNAL</text>
+  <text x="258" y="197" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" fill="#17211d">15 successful</text>
+  <text x="258" y="219" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#66736c">latest attempt per workflow</text>
+  <text x="548" y="171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#6c7a72">ASSETS</text>
+  <text x="548" y="197" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" fill="#17211d">22 assets, 22 with SHA-256</text>
+  <text x="548" y="219" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#66736c">309.5 MiB</text>
+  <line x1="42" y1="238" x2="858" y2="238" stroke="#d5ded7"/>
+  <text x="42" y="255" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#66736c">Snapshot of public GitHub facts. This is not a code-quality or security endorsement.</text>
+</svg>

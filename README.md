@@ -7,11 +7,18 @@ that can be embedded in a README.
 [Use the GitHub Action](#github-action) |
 [Read the evidence boundary](#what-it-does-not-prove)
 
-![TagSignal evidence card generated for shipskeptic v0.3.1](docs/shipskeptic-v0.3.1.svg)
+![TagSignal evidence card generated for cli/cli v2.108.0](docs/cli-cli-v2.108.0.svg)
 
 The card links a release tag to the commit it resolves to, the commit signature
 verification reported by GitHub, the latest workflow attempt at that commit,
 and the release asset count with SHA-256 digest presence.
+
+The example above is a saved snapshot of public API facts for
+`cli/cli` `v2.108.0` on 2026-12-31. It is a factual demonstration, not an
+endorsement by or of the GitHub CLI project. The matching
+[`cli-cli-v2.108.0.json`](docs/cli-cli-v2.108.0.json) retains the evidence
+checked time, resolved commit, workflow URLs, and asset digests. The evidence
+boundary is stated below and on the rendered card.
 
 TagSignal is intentionally narrow. It reports public facts; it does not score
 code, execute repository content, download release assets, or claim an
@@ -39,6 +46,20 @@ not retried.
 ## Quick start
 
 TagSignal requires Python 3.9 or newer and uses only the standard library.
+
+Inspect the latest published release without looking up its tag:
+
+```sh
+python3 tagsignal.py cli/cli --latest \
+  --output tagsignal.svg \
+  --evidence-output tagsignal-evidence.json
+```
+
+`--latest` reads GitHub's latest-release endpoint, which selects the most
+recent published release that is neither a draft nor a prerelease. If that
+endpoint returns no matching release, use an explicit tag instead.
+
+Inspect a known tag:
 
 ```sh
 python3 tagsignal.py forrestsweet/shipskeptic v0.3.1 \
@@ -81,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: forrestsweet/tagsignal@v0.1.1
+      - uses: forrestsweet/tagsignal@v0.2.0
         with:
           repository: ${{ github.repository }}
           tag: ${{ github.event.release.tag_name }}
@@ -102,9 +123,9 @@ and could only report `CI RUNNING`.
 
 ## Browser workbench
 
-The static page in [`site/`](site/) opens with a saved real snapshot. A live
-request runs only after the form is submitted or `?repo=owner/name&tag=v1.0.0`
-is present.
+The static page in [`site/`](site/) opens with a saved `cli/cli` `v2.108.0`
+public API snapshot. A live request runs only after the form is submitted or
+`?repo=owner/name&tag=v1.0.0` is present.
 
 The browser:
 

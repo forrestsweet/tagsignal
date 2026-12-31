@@ -2,6 +2,23 @@
 
 All notable changes are recorded here. Versions follow semantic versioning.
 
+## 0.2.0 - 2026-12-31
+
+### Added
+
+- Add `--latest` to the CLI so a public repository can be inspected without
+  first looking up its current release tag. Explicit tags and `--latest` are
+  mutually exclusive, and the resolved tag is written to the evidence JSON,
+  SVG, and status output.
+- Check that the repository is public before reading its latest-release
+  endpoint.
+
+### Changed
+
+- Refresh the browser workbench sample with public API evidence for
+  `cli/cli` `v2.108.0`, including a GitHub-verified commit signature, 22
+  release assets with SHA-256 digests, and 15 successful workflows.
+
 ## 0.1.1 - 2026-12-31
 
 ### Fixed

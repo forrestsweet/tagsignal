@@ -1,4 +1,6 @@
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import sys
@@ -48,6 +50,10 @@ def sample_responses():
                     "browser_download_url": "https://example.invalid/demo.tar.gz",
                 }
             ],
+        },
+        "/repos/acme/demo/releases/latest": {
+            "tag_name": "v1.2.3",
+            "html_url": "https://github.com/acme/demo/releases/tag/v1.2.3",
         },
         "/repos/acme/demo/git/ref/tags/v1.2.3": {
             "object": {"type": "tag", "sha": "tag-object-sha"}
@@ -147,6 +153,31 @@ class ApiClientTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_resolves_latest_tag_after_public_repository_check(self):
+        client = FakeClient(sample_responses())
+        tag = tagsignal.resolve_latest_tag("acme/demo", client)
+        self.assertEqual(tag, "v1.2.3")
+        self.assertEqual(
+            [path for path, _ in client.calls],
+            ["/repos/acme/demo", "/repos/acme/demo/releases/latest"],
+        )
+
+    def test_latest_tag_rejects_private_repository_without_reading_release(self):
+        responses = sample_responses()
+        responses["/repos/acme/demo"]["private"] = True
+        client = FakeClient(responses)
+        with self.assertRaisesRegex(
+            tagsignal.EvidenceError, "public repositories only"
+        ):
+            tagsignal.resolve_latest_tag("acme/demo", client)
+        self.assertEqual([path for path, _ in client.calls], ["/repos/acme/demo"])
+
+    def test_latest_tag_requires_a_tag_name(self):
+        responses = sample_responses()
+        responses["/repos/acme/demo/releases/latest"] = {}
+        with self.assertRaisesRegex(tagsignal.EvidenceError, "tag name"):
+            tagsignal.resolve_latest_tag("acme/demo", FakeClient(responses))
+
     def test_collects_annotated_tag_and_latest_workflow_attempts(self):
         client = FakeClient(sample_responses())
         evidence = tagsignal.collect_evidence(
@@ -381,6 +412,52 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(evidence["ci"]["examined_runs"], 2)
         finally:
             tagsignal.ApiClient = original_client
+
+    def test_cli_latest_resolves_and_reports_the_actual_tag(self):
+        responses = sample_responses()
+
+        class ClientFactory:
+            def __init__(self, *args, **kwargs):
+                self.inner = FakeClient(responses)
+
+            def get_json(self, path, params=None):
+                return self.inner.get_json(path, params)
+
+        original_client = tagsignal.ApiClient
+        tagsignal.ApiClient = lambda token=None, timeout=20: ClientFactory()
+        try:
+            with tempfile.TemporaryDirectory() as temp_dir:
+                svg_path = os.path.join(temp_dir, "card.svg")
+                json_path = os.path.join(temp_dir, "evidence.json")
+                stdout = io.StringIO()
+                with contextlib.redirect_stdout(stdout):
+                    code = tagsignal.main(
+                        [
+                            "acme/demo",
+                            "--latest",
+                            "--output",
+                            svg_path,
+                            "--evidence-output",
+                            json_path,
+                            "--require-success",
+                        ]
+                    )
+                self.assertEqual(code, 0)
+                self.assertIn("acme/demo v1.2.3", stdout.getvalue())
+                with open(json_path, encoding="utf-8") as handle:
+                    evidence = json.load(handle)
+                self.assertEqual(evidence["release"]["tag"], "v1.2.3")
+                self.assertEqual(evidence["ci"]["state"], "success")
+        finally:
+            tagsignal.ApiClient = original_client
+
+    def test_cli_requires_exactly_one_tag_source(self):
+        for argv in (["acme/demo"], ["acme/demo", "v1.2.3", "--latest"]):
+            stderr = io.StringIO()
+            with self.subTest(argv=argv), contextlib.redirect_stderr(stderr):
+                code = tagsignal.main(argv)
+            self.assertEqual(code, 2)
+            self.assertIn("either a release tag or --latest", stderr.getvalue())
 
 
 if __name__ == "__main__":

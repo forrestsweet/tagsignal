@@ -1,0 +1,259 @@
+{
+  "checked_at": "2026-12-31T08:54:19.977827Z",
+  "ci": {
+    "basis": "latest attempt per workflow at the resolved commit",
+    "complete": true,
+    "examined_runs": 15,
+    "failed": 0,
+    "neutral": 0,
+    "running": 0,
+    "runs": [
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49944518623",
+        "workflow": "Agentic Maintenance"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49965419987",
+        "workflow": "Bump Go"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49898620914",
+        "workflow": "Code Scanning"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50110821602",
+        "workflow": "Dependabot PR Triage Scheduler"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50073247183",
+        "workflow": "Dependabot triage PR #15376"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50070319964",
+        "workflow": "github_actions in /. - Update #1798428795"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49937100995",
+        "workflow": "Go Vulnerability Check"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50053084283",
+        "workflow": "Issue Triage (skills-driven)"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50094734069",
+        "workflow": "Issue Triaging"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49898620894",
+        "workflow": "Lint"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49972469526",
+        "workflow": "PR Triaging"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50071851223",
+        "workflow": "Running Copilot cloud agent"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/50110336188",
+        "workflow": "Triage Scheduled Tasks"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49898621440",
+        "workflow": "Unit and Integration Tests"
+      },
+      {
+        "conclusion": "success",
+        "status": "completed",
+        "url": "https://github.com/cli/cli/actions/runs/49898843460",
+        "workflow": "v2.108.0 / production"
+      }
+    ],
+    "state": "success",
+    "success": 15,
+    "total_reported": 92
+  },
+  "commit": {
+    "sha": "2f28d66fec4786d7e0fe6e549407932b73435b81",
+    "tree_sha": "692936cb28dd19f3f51c86d8d7beb5a2b178f085",
+    "url": "https://github.com/cli/cli/commit/2f28d66fec4786d7e0fe6e549407932b73435b81",
+    "verification_reason": "valid",
+    "verification_status": "verified"
+  },
+  "release": {
+    "assets": [
+      {
+        "digest": "sha256:4fd0bf8b248d6a2c9f8a2701af24241e577d0995c5bba6cdcc2e4cf81ed13cac",
+        "name": "gh_2.108.0_checksums.txt",
+        "size": 1971,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_checksums.txt"
+      },
+      {
+        "digest": "sha256:12bccbf21c9e85fc4a291a1cc701b875534f460433197ef4aa7924cfbe2d7554",
+        "name": "gh_2.108.0_linux_386.deb",
+        "size": 14366756,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_386.deb"
+      },
+      {
+        "digest": "sha256:10dfcb7c4e9a608ac78e2cbab968987dd3b4bc3dba672405a17ac4cf296ad96e",
+        "name": "gh_2.108.0_linux_386.rpm",
+        "size": 14879398,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_386.rpm"
+      },
+      {
+        "digest": "sha256:d49bb99ea094b012a1581b318b393c405cca8ff6e3b7f062cfe5678b8bd7ecaf",
+        "name": "gh_2.108.0_linux_386.tar.gz",
+        "size": 14306809,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_386.tar.gz"
+      },
+      {
+        "digest": "sha256:76a64c047e63e296c7dc193ec56918dd852b6da8f1dbeeab5e60eb1faed01b7f",
+        "name": "gh_2.108.0_linux_amd64.deb",
+        "size": 15327042,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.deb"
+      },
+      {
+        "digest": "sha256:bad80687c1da7ef3b72c1e5e1dfec110c2aa45bef43c68f888465ee7c191ac80",
+        "name": "gh_2.108.0_linux_amd64.rpm",
+        "size": 15902225,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.rpm"
+      },
+      {
+        "digest": "sha256:09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e",
+        "name": "gh_2.108.0_linux_amd64.tar.gz",
+        "size": 15257291,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz"
+      },
+      {
+        "digest": "sha256:dc79baf37de1cd59e48ea51176ab2e2f86822da14fc1f7aec7a9c5f6792843ac",
+        "name": "gh_2.108.0_linux_arm64.deb",
+        "size": 13929354,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.deb"
+      },
+      {
+        "digest": "sha256:34dc7da5571fb62d2f020126816494cd85bb846509b0fccd6938fc8bfb4ac4e9",
+        "name": "gh_2.108.0_linux_arm64.rpm",
+        "size": 14408339,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.rpm"
+      },
+      {
+        "digest": "sha256:46bb1b078dc84ce817b6a14dc1eeb3e1d7c7e6c16f61a84b73ed8a2f4466df02",
+        "name": "gh_2.108.0_linux_arm64.tar.gz",
+        "size": 13866349,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_arm64.tar.gz"
+      },
+      {
+        "digest": "sha256:5260581d82409079b77fbd6dfb16e31566f57079fc7959cd0be27e915d2f357e",
+        "name": "gh_2.108.0_linux_armv6.deb",
+        "size": 14491708,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_armv6.deb"
+      },
+      {
+        "digest": "sha256:e81b366d588bd1dbd27b322f3c188c3832f1c768614eb64bfa6f8c0e86ffbe7e",
+        "name": "gh_2.108.0_linux_armv6.rpm",
+        "size": 15002609,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_armv6.rpm"
+      },
+      {
+        "digest": "sha256:f29480e946c6db6033b9da3ef9e335a123047db7f8b5093b01a742801d876460",
+        "name": "gh_2.108.0_linux_armv6.tar.gz",
+        "size": 14437557,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_armv6.tar.gz"
+      },
+      {
+        "digest": "sha256:6cbee34b495083414c5d24539741b1cd0628ac96f8ee1007ca205f1a4a3f50c4",
+        "name": "gh_2.108.0_macOS_amd64.zip",
+        "size": 15944025,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_amd64.zip"
+      },
+      {
+        "digest": "sha256:1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509",
+        "name": "gh_2.108.0_macOS_arm64.zip",
+        "size": 14320655,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip"
+      },
+      {
+        "digest": "sha256:920cd3e771c54a1feebf0e86efd6ed2cec32de72fe6a71d9fcf8a4a5ae2a3ada",
+        "name": "gh_2.108.0_macOS_universal.pkg",
+        "size": 29309884,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_universal.pkg"
+      },
+      {
+        "digest": "sha256:fec32102e173bb24457648a928e3bd74b1a60cbe26963777991de3d3224deefc",
+        "name": "gh_2.108.0_windows_386.msi",
+        "size": 15044608,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_386.msi"
+      },
+      {
+        "digest": "sha256:98b271472aad678952b86dae3dc9a564b0f9699e1d9d43f48977e35c8407f47d",
+        "name": "gh_2.108.0_windows_386.zip",
+        "size": 14762012,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_386.zip"
+      },
+      {
+        "digest": "sha256:1b2c948f86d2735862ba60198e206139b8e1ddfe26e88f14d8278da8495dfa5c",
+        "name": "gh_2.108.0_windows_amd64.msi",
+        "size": 15667200,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.msi"
+      },
+      {
+        "digest": "sha256:fbf16c540c4c167fd0b55da15e52cd62ee47a36bdb54e3092583699eff301ef7",
+        "name": "gh_2.108.0_windows_amd64.zip",
+        "size": 15420133,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.zip"
+      },
+      {
+        "digest": "sha256:024b247ddbd39e8e3b565db15eff251ef6e575a2d2b3ef3520fdcb8c104c2d70",
+        "name": "gh_2.108.0_windows_arm64.msi",
+        "size": 14032896,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_arm64.msi"
+      },
+      {
+        "digest": "sha256:b5c83ab9c836e89ebbe779902495565903b9eddf98688c7bf4af8898693c087e",
+        "name": "gh_2.108.0_windows_arm64.zip",
+        "size": 13839077,
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_arm64.zip"
+      }
+    ],
+    "assets_count": 22,
+    "assets_total_bytes": 324517898,
+    "assets_with_sha256": 22,
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-16T21:45:37Z",
+    "tag": "v2.108.0",
+    "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
+  },
+  "repository": "cli/cli",
+  "schema": 1
+}

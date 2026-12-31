@@ -198,3 +198,15 @@ test("SVG renderer escapes external strings", () => {
   assert.match(svg, /^<svg xmlns=/);
   assert.match(svg, /not a code-quality or security endorsement/);
 });
+
+test("saved sample is the documented third-party public snapshot", () => {
+  assert.equal(SAMPLE_EVIDENCE.repository, "cli/cli");
+  assert.equal(SAMPLE_EVIDENCE.release.tag, "v2.108.0");
+  assert.equal(SAMPLE_EVIDENCE.release.assets_count, 22);
+  assert.equal(SAMPLE_EVIDENCE.release.assets_with_sha256, 22);
+  assert.equal(SAMPLE_EVIDENCE.release.assets.length, 22);
+  assert.equal(SAMPLE_EVIDENCE.commit.verification_status, "verified");
+  assert.equal(SAMPLE_EVIDENCE.ci.state, "success");
+  assert.equal(SAMPLE_EVIDENCE.ci.runs.length, 15);
+  assert.match(renderSvg(SAMPLE_EVIDENCE), /GitHub-verified signature/);
+});

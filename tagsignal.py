@@ -14,7 +14,7 @@ import urllib.request
 
 
 API_ROOT = "https://api.github.com"
-USER_AGENT = "TagSignal/0.1"
+USER_AGENT = "TagSignal/0.2.0"
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 FAILED_CONCLUSIONS = {"failure", "timed_out", "action_required", "startup_failure"}
 RUNNING_STATUSES = {"queued", "in_progress", "waiting", "requested", "pending"}
@@ -113,6 +113,24 @@ def resolve_tag_commit(client, repository, tag):
         visited.add(sha)
         current = client.get_json("/repos/%s/git/tags/%s" % (encoded_repo, sha))
     raise EvidenceError("Annotated tag nesting exceeded the supported limit.")
+
+
+def resolve_latest_tag(repository, client):
+    repository = validate_repository(repository)
+    encoded_repo = "/".join(_quote(part) for part in repository.split("/", 1))
+    repository_info = client.get_json("/repos/%s" % encoded_repo)
+    if not isinstance(repository_info, dict):
+        raise EvidenceError("GitHub did not return repository metadata.")
+    if repository_info.get("private") is not False:
+        raise EvidenceError("TagSignal reads public repositories only.")
+
+    release = client.get_json("/repos/%s/releases/latest" % encoded_repo)
+    if not isinstance(release, dict):
+        raise EvidenceError("GitHub did not return the latest release.")
+    tag = release.get("tag_name")
+    if not isinstance(tag, str) or not tag:
+        raise EvidenceError("The latest release did not include a tag name.")
+    return validate_tag(tag)
 
 
 def _normalize_run_id(value):
@@ -466,7 +484,16 @@ def build_parser():
         description="Build an evidence-linked SVG card for a public GitHub release."
     )
     parser.add_argument("repository", help="Public repository in owner/name form")
-    parser.add_argument("tag", help="Release tag to inspect")
+    parser.add_argument(
+        "tag",
+        nargs="?",
+        help="Release tag to inspect; omit when using --latest",
+    )
+    parser.add_argument(
+        "--latest",
+        action="store_true",
+        help="Inspect the repository's latest published release instead of an explicit tag",
+    )
     parser.add_argument(
         "--output",
         default="tagsignal.svg",
@@ -505,15 +532,19 @@ def main(argv=None):
     if args.output == "-" and args.json:
         print("Use either --output - or --json, not both.", file=sys.stderr)
         return 2
+    if (args.tag is not None) == args.latest:
+        print("Provide either a release tag or --latest, not both or neither.", file=sys.stderr)
+        return 2
     if args.timeout < 1 or args.timeout > 120:
         print("--timeout must be between 1 and 120 seconds.", file=sys.stderr)
         return 2
 
     client = ApiClient(token=os.environ.get("GITHUB_TOKEN"), timeout=args.timeout)
     try:
+        tag = resolve_latest_tag(args.repository, client) if args.latest else args.tag
         evidence = collect_evidence(
             args.repository,
-            args.tag,
+            tag,
             client,
             exclude_run_id=args.exclude_run_id,
         )
@@ -548,7 +579,7 @@ def main(argv=None):
             % (
                 args.output,
                 args.repository,
-                args.tag,
+                evidence["release"]["tag"],
                 evidence["ci"]["state"],
                 evidence["release"]["assets_count"],
             )
