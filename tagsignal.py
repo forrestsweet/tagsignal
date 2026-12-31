@@ -61,6 +61,11 @@ class ApiClient:
                     time.sleep(self.retry_delay * (attempt + 1))
                     continue
                 suffix = ": " + detail if detail else ""
+                if exc.code in {403, 429} and "rate limit" in detail.lower():
+                    suffix += (
+                        ". Set GITHUB_TOKEN to a read-only token with public-repository "
+                        "Contents and Actions access; see the README quick start"
+                    )
                 raise EvidenceError("GitHub API returned HTTP %s%s" % (exc.code, suffix))
             except urllib.error.URLError as exc:
                 last_network_error = str(exc.reason)

@@ -151,6 +151,30 @@ class ApiClientTests(unittest.TestCase):
         finally:
             tagsignal.urllib.request.urlopen = original
 
+    def test_rate_limit_error_points_to_read_only_token(self):
+        original = tagsignal.urllib.request.urlopen
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/acme/demo",
+            403,
+            "Forbidden",
+            {},
+            io.BytesIO(b'{"message":"API rate limit exceeded"}'),
+        )
+
+        def fake_urlopen(request, timeout):
+            raise error
+
+        tagsignal.urllib.request.urlopen = fake_urlopen
+        try:
+            client = tagsignal.ApiClient(attempts=1, retry_delay=0)
+            with self.assertRaises(tagsignal.EvidenceError) as raised:
+                client.get_json("/repos/acme/demo")
+            self.assertIn("API rate limit exceeded", str(raised.exception))
+            self.assertIn("GITHUB_TOKEN", str(raised.exception))
+            self.assertIn("read-only", str(raised.exception))
+        finally:
+            tagsignal.urllib.request.urlopen = original
+
 
 class EvidenceTests(unittest.TestCase):
     def test_resolves_latest_tag_after_public_repository_check(self):

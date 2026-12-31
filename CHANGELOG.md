@@ -4,6 +4,11 @@ All notable changes are recorded here. Versions follow semantic versioning.
 
 ## Unreleased
 
+### Fixed
+
+- Point rate-limited CLI failures at the read-only `GITHUB_TOKEN` setup instead
+  of leaving users with only GitHub's raw 403 or 429 error.
+
 ### Added
 
 - Add a canonical URL, Open Graph and Twitter preview metadata, and
@@ -18,6 +23,11 @@ All notable changes are recorded here. Versions follow semantic versioning.
 
 ### Documentation
 
+- Explain the unauthenticated shared-IP quota before the first Quick start
+  command and show how to load a read-only token without echoing it or writing
+  it to shell history.
+- Add contributor editor defaults for line endings, final newlines, whitespace,
+  and per-language indentation.
 - Document the public page's machine-readable metadata and the factual
   boundaries of the social image.
 

@@ -47,6 +47,23 @@ not retried.
 
 TagSignal requires Python 3.9 or newer and uses only the standard library.
 
+Unauthenticated GitHub API requests are limited to 60 requests per hour per IP.
+Shared networks can exhaust that quota before your first request. If a command
+below returns HTTP 403 or 429 with `API rate limit exceeded`, use a fine-grained
+token limited to public repositories with read-only `Contents` and `Actions`
+permissions. Load it without echoing it or writing it to shell history:
+
+```sh
+printf "GitHub token: "
+read -r -s GITHUB_TOKEN
+printf "\n"
+export GITHUB_TOKEN
+```
+
+TagSignal reads the token only from the environment, never prints it, and does
+not need write permissions. Run `unset GITHUB_TOKEN` to clear it from that shell
+afterward.
+
 Inspect the latest published release without looking up its tag:
 
 ```sh
@@ -77,12 +94,6 @@ python3 tagsignal.py owner/repository v1.0.0 --output -
 Set `--require-success` to exit with code `1` unless CI evidence is complete
 and has at least one successful workflow with no failures or running attempts.
 Input, API, and write failures exit with code `2`.
-
-For rate limits or higher API reliability, set a token without printing it:
-
-```sh
-GITHUB_TOKEN=... python3 tagsignal.py owner/repository v1.0.0
-```
 
 ## GitHub Action
 
