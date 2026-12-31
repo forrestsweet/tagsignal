@@ -138,6 +138,11 @@ The browser:
 Downloading the editable SVG or copying a README snippet happens locally in
 the browser.
 
+The static page includes a canonical URL, Open Graph and Twitter preview
+metadata, `SoftwareApplication` JSON-LD, `robots.txt`, and a sitemap. Its
+1200x630 social image is a rendered screenshot of the saved `cli/cli`
+`v2.108.0` snapshot; it is not an endorsement by that project.
+
 ## What it does not prove
 
 - Passing CI does **not** prove test quality, coverage, maintainability, or

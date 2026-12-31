@@ -2,6 +2,25 @@
 
 All notable changes are recorded here. Versions follow semantic versioning.
 
+## Unreleased
+
+### Added
+
+- Add a canonical URL, Open Graph and Twitter preview metadata, and
+  `SoftwareApplication` JSON-LD to the public browser workbench.
+- Add `robots.txt`, `sitemap.xml`, and a 1200x630 social image rendered from
+  the real saved `cli/cli` `v2.108.0` workbench snapshot.
+
+### Tests
+
+- Add Node regression coverage for the crawler and social metadata, sitemap,
+  robots file, JSON-LD, and PNG dimensions.
+
+### Documentation
+
+- Document the public page's machine-readable metadata and the factual
+  boundaries of the social image.
+
 ## 0.2.0 - 2026-12-31
 
 ### Added
