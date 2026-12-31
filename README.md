@@ -113,7 +113,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: forrestsweet/tagsignal@v0.2.0
+      - uses: forrestsweet/tagsignal@v0.2.1
         with:
           repository: ${{ github.repository }}
           tag: ${{ github.event.release.tag_name }}

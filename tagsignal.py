@@ -14,7 +14,7 @@ import urllib.request
 
 
 API_ROOT = "https://api.github.com"
-USER_AGENT = "TagSignal/0.2.0"
+USER_AGENT = "TagSignal/0.2.1"
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 FAILED_CONCLUSIONS = {"failure", "timed_out", "action_required", "startup_failure"}
 RUNNING_STATUSES = {"queued", "in_progress", "waiting", "requested", "pending"}

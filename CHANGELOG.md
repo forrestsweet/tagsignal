@@ -2,7 +2,7 @@
 
 All notable changes are recorded here. Versions follow semantic versioning.
 
-## Unreleased
+## 0.2.1 - 2026-12-31
 
 ### Fixed
 
