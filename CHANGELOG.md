@@ -2,6 +2,15 @@
 
 All notable changes are recorded here. Versions follow semantic versioning.
 
+## 0.1.1 - 2026-12-31
+
+### Fixed
+
+- Limit the test workflow's push trigger to the `main` branch so pushing a
+  release tag does not race the release-evidence workflow.
+- Pin the Python matrix to Ubuntu 22.04, where GitHub provides builds for
+  Python 3.9 through 3.13.
+
 ## 0.1.0 - 2026-12-31
 
 ### Added
