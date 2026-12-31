@@ -1,0 +1,65 @@
+name: TagSignal release evidence
+description: Build a compact SVG and JSON evidence snapshot for a public GitHub release
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  repository:
+    description: Public repository in owner/name form
+    required: true
+  tag:
+    description: Release tag to inspect
+    required: true
+  output:
+    description: Output SVG path
+    required: false
+    default: tagsignal.svg
+  evidence-output:
+    description: Output evidence JSON path
+    required: false
+    default: tagsignal-evidence.json
+  require-success:
+    description: Fail unless CI evidence is complete and successful
+    required: false
+    default: "false"
+  timeout:
+    description: GitHub API timeout in seconds
+    required: false
+    default: "20"
+
+outputs:
+  svg:
+    description: Path to the rendered SVG
+    value: ${{ steps.tagsignal.outputs.svg }}
+  evidence:
+    description: Path to the evidence JSON
+    value: ${{ steps.tagsignal.outputs.evidence }}
+
+runs:
+  using: composite
+  steps:
+    - id: tagsignal
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        INPUT_REPOSITORY: ${{ inputs.repository }}
+        INPUT_TAG: ${{ inputs.tag }}
+        INPUT_OUTPUT: ${{ inputs.output }}
+        INPUT_EVIDENCE_OUTPUT: ${{ inputs.evidence-output }}
+        INPUT_REQUIRE_SUCCESS: ${{ inputs.require-success }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        mkdir -p "$(dirname "$INPUT_OUTPUT")" "$(dirname "$INPUT_EVIDENCE_OUTPUT")"
+        args=(
+          --output "$INPUT_OUTPUT"
+          --evidence-output "$INPUT_EVIDENCE_OUTPUT"
+          --timeout "$INPUT_TIMEOUT"
+          --exclude-run-id "$GITHUB_RUN_ID"
+        )
+        if [[ "$INPUT_REQUIRE_SUCCESS" == "true" ]]; then
+          args+=(--require-success)
+        fi
+        python3 "$GITHUB_ACTION_PATH/tagsignal.py" "${args[@]}" -- "$INPUT_REPOSITORY" "$INPUT_TAG"
+        printf 'svg=%s\n' "$INPUT_OUTPUT" >> "$GITHUB_OUTPUT"
+        printf 'evidence=%s\n' "$INPUT_EVIDENCE_OUTPUT" >> "$GITHUB_OUTPUT"

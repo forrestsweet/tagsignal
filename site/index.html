@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Turn public GitHub release facts into a compact, evidence-linked SVG card.">
+    <title>TagSignal - Public release evidence</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="TagSignal home">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        TagSignal
+      </a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/forrestsweet/tagsignal">Source</a>
+        <a href="https://github.com/forrestsweet/tagsignal#github-action">GitHub Action</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="tool-band" aria-labelledby="tool-title">
+        <div class="tool-intro">
+          <p class="eyebrow">Public GitHub evidence</p>
+          <h1 id="tool-title">TagSignal</h1>
+          <p class="lede">
+            Turn a release tag, its resolved commit, workflow results and asset
+            digests into a compact SVG for a README.
+          </p>
+        </div>
+
+        <div class="workbench">
+          <form id="inspect-form" class="controls" novalidate>
+            <div class="field">
+              <label for="repository">Public repository</label>
+              <input
+                id="repository"
+                name="repository"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="owner/repository"
+                value="forrestsweet/shipskeptic"
+                required
+              >
+            </div>
+            <div class="field">
+              <label for="tag">Release tag</label>
+              <input
+                id="tag"
+                name="tag"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="v1.0.0"
+                value="v0.3.1"
+                required
+              >
+            </div>
+            <div class="control-actions">
+              <button id="inspect-button" class="button button-primary" type="submit">
+                Inspect release
+              </button>
+              <button id="example-button" class="button" type="button">
+                Load example
+              </button>
+            </div>
+            <p id="status" class="status" role="status" aria-live="polite" data-tone="neutral">
+              Showing the saved example snapshot.
+            </p>
+          </form>
+
+          <section class="preview" aria-labelledby="preview-title">
+            <div class="preview-head">
+              <h2 id="preview-title">Evidence card</h2>
+              <div class="preview-actions">
+                <button id="download-button" class="button button-small" type="button">
+                  Download SVG
+                </button>
+                <button id="copy-button" class="button button-small" type="button">
+                  Copy README snippet
+                </button>
+              </div>
+            </div>
+            <div
+              id="card"
+              class="card-stage"
+              aria-label="Scrollable release evidence preview"
+              aria-live="polite"
+              tabindex="0"
+            ></div>
+            <dl id="details" class="fact-grid"></dl>
+          </section>
+        </div>
+      </section>
+
+      <section class="boundary-band" aria-labelledby="boundary-title">
+        <div class="boundary-inner">
+          <h2 id="boundary-title">What this evidence means</h2>
+          <div class="boundary-grid">
+            <article>
+              <h3>Reported</h3>
+              <p>
+                The tag exists, resolves to a commit, and GitHub reports its
+                signature verification, workflow conclusions and release assets.
+              </p>
+            </article>
+            <article>
+              <h3>Not proved</h3>
+              <p>
+                Passing CI does not prove test quality or security. A signature
+                does not prove the code is safe. An asset digest does not prove
+                the download is trustworthy.
+              </p>
+            </article>
+            <article>
+              <h3>Snapshot</h3>
+              <p>
+                This is a point-in-time view from the public GitHub API. It can
+                become stale after reruns, edits or deleted evidence. Save the
+                JSON alongside the SVG when you need an audit trail.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Zero runtime dependencies. No accounts, tokens or private repositories.</p>
+      <p>
+        AI-assisted implementation and review are disclosed in the
+        <a href="https://github.com/forrestsweet/tagsignal#ai-assistance">project README</a>.
+      </p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

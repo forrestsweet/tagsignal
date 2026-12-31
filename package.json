@@ -1,0 +1,15 @@
+{
+  "name": "tagsignal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build a compact evidence card for a public GitHub release.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/site.test.mjs",
+    "check": "node --check site/core.js && node --check site/app.js"
+  }
+}

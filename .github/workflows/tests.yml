@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 -m py_compile tagsignal.py
+
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test tests/site.test.mjs
+      - run: node --check site/core.js
+      - run: node --check site/app.js
+
+  action-smoke:
+    needs: [python, node]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run this repository's composite Action
+        uses: ./
+        with:
+          repository: forrestsweet/shipskeptic
+          tag: v0.3.1
+          output: smoke-output/tagsignal.svg
+          evidence-output: smoke-output/tagsignal-evidence.json
+          require-success: "true"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: action-smoke-evidence
+          path: smoke-output/
+          if-no-files-found: error
